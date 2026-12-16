@@ -4,3 +4,7 @@ dist
 .DS_Store
 npm-debug.log*
 research/
+
+# 调研代理遗留在根目录的临时抓取文件（勿提交）
+/_tmp*
+/_fetch*.ps1

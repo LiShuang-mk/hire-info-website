@@ -12,7 +12,7 @@
 
 ## 🛠 技术栈
 
-- [Vite 7](https://vite.dev/) + [Vue 3](https://vuejs.org/)（`<script setup>` + TypeScript）
+- [Vite 8](https://vite.dev/) + [React 19](https://react.dev/)（函数组件 + Hooks + TypeScript）
 - [Tailwind CSS v4](https://tailwindcss.com/)
 - [date-fns](https://date-fns.org/) 日期计算
 - 数据为纯 JSON 文件，**改数据不需要动代码**
@@ -111,7 +111,7 @@ npm run preview    # 本地预览构建产物
 ├── index.html
 ├── public/favicon.svg
 ├── src/
-│   ├── main.ts / App.vue          # 入口与页面框架（统计、标签页、筛选状态）
+│   ├── main.tsx / App.tsx         # 入口与页面框架（统计、标签页、筛选状态）
 │   ├── types.ts                   # 数据类型定义
 │   ├── constants.ts               # 层次/类别/状态元数据与配色
 │   ├── style.css                  # Tailwind 入口与全局样式
@@ -120,18 +120,18 @@ npm run preview    # 本地预览构建产物
 │   │   ├── positions.json         # 岗位数据
 │   │   └── index.ts               # 数据加载、关联与状态计算逻辑
 │   └── components/
-│       ├── FilterBar.vue          # 筛选栏
-│       ├── PositionList.vue       # 岗位卡片列表
-│       ├── PositionModal.vue      # 岗位详情弹窗
-│       ├── CalendarView.vue       # 招聘日历（月视图）
-│       ├── TimelineView.vue       # 时间轴（甘特图）
-│       └── UniversityGroups.vue   # 高校分类浏览
+│       ├── FilterBar.tsx          # 筛选栏
+│       ├── PositionList.tsx       # 岗位卡片列表
+│       ├── PositionModal.tsx      # 岗位详情弹窗
+│       ├── CalendarView.tsx       # 招聘日历（月视图）
+│       ├── TimelineView.tsx       # 时间轴（甘特图）
+│       └── UniversityGroups.tsx   # 高校分类浏览
 └── .github/workflows/deploy.yml   # GitHub Pages 自动部署
 ```
 
 ## 📌 说明
 
-- 当前数据截至 **2026-12-16**：18 所高校、58 条岗位，均来自各高校官方招聘公告（个别公告官网不可达时经转载源核实全文，已在 notes 注明）；后续更新请核对每条岗位的 `sourceUrl` 与报名窗口
+- 当前数据截至 **2026-12-17**：**136 所高校、216 条岗位**——含全部 38 所 985 高校（军校如国防科技大学除外）、71 所 211 高校，另收录 13 所双一流、8 所双非与 6 所大专；均来自各高校官方招聘公告（个别公告官网不可达时经转载源核实全文，已在 notes 注明）；后续更新请核对每条岗位的 `sourceUrl` 与报名窗口
 - 状态为 `ongoing` 的岗位表示常年招聘（如博士后）
 - 日历中"截"= 当日报名截止，彩色点 = 当日开放报名
 - `research/batch*.json` 为调研原始数据（已加入 .gitignore），`scripts/merge-research.mjs` 可将其合并进 `src/data/`
