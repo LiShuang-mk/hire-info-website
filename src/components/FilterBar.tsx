@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   TIER_ORDER,
   CATEGORY_ORDER,
@@ -7,10 +8,14 @@ import {
 } from '../constants'
 import type { Tier, Category, Status } from '../types'
 
+/** 专业 chips 默认展示数量（其余折叠进"更多"） */
+const MAJOR_CHIP_LIMIT = 12
+
 /** 全局筛选状态（由 App 持有，FilterBar 只负责展示与触发变更） */
 export interface Filters {
   tiers: Tier[]
   categories: Category[]
+  majors: string[]
   status: Status | 'all'
   search: string
   onlyJournalism: boolean
@@ -22,6 +27,8 @@ interface FilterBarProps {
   onReset: () => void
   onToggleTier: (t: Tier) => void
   onToggleCategory: (c: Category) => void
+  majorOptions: { name: string; count: number }[]
+  onToggleMajor: (m: string) => void
   onSetStatus: (s: Status | 'all') => void
   onSetSearch: (search: string) => void
   onToggleOnlyJournalism: (v: boolean) => void
@@ -41,10 +48,16 @@ export default function FilterBar({
   onReset,
   onToggleTier,
   onToggleCategory,
+  majorOptions,
+  onToggleMajor,
   onSetStatus,
   onSetSearch,
   onToggleOnlyJournalism,
 }: FilterBarProps) {
+  const [showAllMajors, setShowAllMajors] = useState(false)
+  const visibleMajors = showAllMajors
+    ? majorOptions
+    : majorOptions.slice(0, MAJOR_CHIP_LIMIT)
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
       {/* 搜索 + 开关 + 重置 */}
@@ -123,6 +136,38 @@ export default function FilterBar({
           </button>
         ))}
       </div>
+
+      {/* 专业要求 */}
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="text-xs text-slate-400 w-16 shrink-0">专业要求</span>
+        {visibleMajors.map((opt) => (
+          <button
+            key={opt.name}
+            className={`px-3 py-2 sm:py-1 rounded-full text-xs font-medium border transition ${
+              filters.majors.includes(opt.name)
+                ? 'bg-violet-600 text-white border-violet-600'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
+            }`}
+            onClick={() => onToggleMajor(opt.name)}
+          >
+            {opt.name}
+            <span className="ml-1 opacity-60">{opt.count}</span>
+          </button>
+        ))}
+        {majorOptions.length > MAJOR_CHIP_LIMIT && (
+          <button
+            className="px-3 py-2 sm:py-1 rounded-full text-xs border border-dashed border-slate-300 text-slate-500 hover:bg-slate-100 transition"
+            onClick={() => setShowAllMajors((v) => !v)}
+          >
+            {showAllMajors
+              ? '收起 ▴'
+              : `更多 ${majorOptions.length - MAJOR_CHIP_LIMIT} ▾`}
+          </button>
+        )}
+      </div>
+      <p className="mt-2 pl-16 text-[11px] leading-relaxed text-slate-400">
+        多选为"或"关系；仅对公告中写明专业要求的岗位生效，未写明专业的岗位不参与专业筛选。
+      </p>
 
       {/* 报名状态 */}
       <div className="mt-2 flex flex-wrap items-center gap-2">

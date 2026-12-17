@@ -27,6 +27,22 @@ export const positionsWithUni: PositionWithUni[] = positions
   })
   .filter((p): p is PositionWithUni => p !== null)
 
+/**
+ * 岗位是否满足专业筛选条件：
+ * 任一选中专业命中岗位任一需求专业即通过（双向包含，兼容"法学（法律）"之类写法）；
+ * 选中"不限/专业不限"时同样覆盖两种写法。未写明专业的岗位不参与专业筛选。
+ */
+export function matchesMajorFilter(p: Position, selected: string[]): boolean {
+  if (selected.length === 0) return true
+  return p.majors.some((m) =>
+    selected.some((s) =>
+      s.includes('不限')
+        ? m.includes('不限')
+        : m === s || m.includes(s) || s.includes(m),
+    ),
+  )
+}
+
 /** 岗位需求专业是否与新闻/传播相关 */
 export function isJournalismFriendly(p: Position): boolean {
   return p.majors.some((m) =>

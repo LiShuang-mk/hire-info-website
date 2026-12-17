@@ -4,6 +4,7 @@ import {
   positionsWithUni,
   isJournalismFriendly,
   effectiveStatus,
+  matchesMajorFilter,
 } from './data'
 import type { Tier, Category, Status, PositionWithUni } from './types'
 import FilterBar, { type Filters } from './components/FilterBar'
@@ -23,6 +24,7 @@ const TABS: { key: Tab; label: string }[] = [
 const EMPTY_FILTERS: Filters = {
   tiers: [],
   categories: [],
+  majors: [],
   status: 'all',
   search: '',
   onlyJournalism: false,
@@ -68,6 +70,15 @@ export default function App() {
     }))
   }, [])
 
+  const toggleMajor = useCallback((m: string) => {
+    setFilters((f) => ({
+      ...f,
+      majors: f.majors.includes(m)
+        ? f.majors.filter((x) => x !== m)
+        : [...f.majors, m],
+    }))
+  }, [])
+
   const setStatus = useCallback((status: Status | 'all') => {
     setFilters((f) => ({ ...f, status }))
   }, [])
@@ -84,11 +95,25 @@ export default function App() {
     () =>
       filters.tiers.length > 0 ||
       filters.categories.length > 0 ||
+      filters.majors.length > 0 ||
       filters.status !== 'all' ||
       filters.onlyJournalism ||
       filters.search.trim() !== '',
     [filters],
   )
+
+  /** 专业选项：按含该专业的岗位数降序（同数按拼音） */
+  const majorOptions = useMemo(() => {
+    const cnt = new Map<string, number>()
+    for (const p of positionsWithUni)
+      for (const m of p.majors) cnt.set(m, (cnt.get(m) ?? 0) + 1)
+    return [...cnt.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort(
+        (a, b) =>
+          b.count - a.count || a.name.localeCompare(b.name, 'zh-Hans-CN'),
+      )
+  }, [])
 
   /** 应用全部筛选后的岗位 */
   const filtered = useMemo<PositionWithUni[]>(
@@ -106,6 +131,7 @@ export default function App() {
           return false
         if (filters.status !== 'all' && effectiveStatus(p) !== filters.status)
           return false
+        if (!matchesMajorFilter(p, filters.majors)) return false
         if (filters.onlyJournalism && !isJournalismFriendly(p)) return false
         if (filters.search.trim()) {
           const q = filters.search.trim().toLowerCase()
@@ -219,6 +245,8 @@ export default function App() {
           onReset={resetFilters}
           onToggleTier={toggleTier}
           onToggleCategory={toggleCategory}
+          majorOptions={majorOptions}
+          onToggleMajor={toggleMajor}
           onSetStatus={setStatus}
           onSetSearch={setSearch}
           onToggleOnlyJournalism={setOnlyJournalism}
