@@ -57,7 +57,7 @@ export default function PositionList({ positions, onOpen }: PositionListProps) {
             return (
               <article
                 key={p.id}
-                className="fade-up bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-sky-200 transition flex flex-col"
+                className="fade-up bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-sky-200 transition flex flex-col [overflow-wrap:anywhere]"
               >
                 {/* 头部：高校 + 层次 + 状态 */}
                 <div className="flex items-start justify-between gap-2">

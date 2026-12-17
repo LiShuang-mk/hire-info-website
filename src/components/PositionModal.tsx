@@ -30,7 +30,7 @@ export default function PositionModal({ position: p, onClose }: PositionModalPro
     >
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
 
-      <div className="fade-up relative bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div className="fade-up relative bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl [overflow-wrap:anywhere]">
         {/* 头部 */}
         <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-100 px-5 py-4 flex items-start justify-between gap-3">
           <div className="min-w-0">

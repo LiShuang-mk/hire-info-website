@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { positionsWithUni, isJournalismFriendly, effectiveStatus } from './data'
+import {
+  universities,
+  positionsWithUni,
+  isJournalismFriendly,
+  effectiveStatus,
+} from './data'
 import type { Tier, Category, Status, PositionWithUni } from './types'
 import FilterBar, { type Filters } from './components/FilterBar'
 import PositionList from './components/PositionList'
@@ -122,7 +127,8 @@ export default function App() {
   /** 顶部统计（基于全量数据） */
   const stats = useMemo(() => {
     const all = positionsWithUni
-    const uniCount = new Set(all.map((p) => p.universityId)).size
+    // 收录高校 = 入库高校总数（与"高校分类"标签页口径一致），而非仅有岗位的高校数
+    const uniCount = universities.length
     const openCount = all.filter((p) => effectiveStatus(p) === 'open').length
     const journalismCount = all.filter(isJournalismFriendly).length
     return { uniCount, total: all.length, openCount, journalismCount }

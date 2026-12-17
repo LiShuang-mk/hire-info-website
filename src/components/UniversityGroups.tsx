@@ -116,7 +116,7 @@ export default function UniversityGroups({
 
                       {/* 调研备注（招聘节奏/盯防建议） */}
                       {g.uni.note && (
-                        <div className="px-4 py-2.5 bg-amber-50/60 border-b border-slate-100 text-xs text-amber-800/90 leading-relaxed">
+                        <div className="px-4 py-2.5 bg-amber-50/60 border-b border-slate-100 text-xs text-amber-800/90 leading-relaxed [overflow-wrap:anywhere]">
                           💡 {g.uni.note}
                         </div>
                       )}
